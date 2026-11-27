@@ -1,0 +1,8 @@
+# Wayhoe login screen for greetd. Install greetd, then copy this to
+# /etc/greetd/config.toml (and disable your current display manager).
+[terminal]
+vt = 1
+
+[default_session]
+command = "wayhoe --greeter"
+user = "greeter"

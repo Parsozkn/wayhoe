@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=System Settings
+Comment=Wayhoe settings
+Exec=wayhoe-settings
+Icon=preferences-system
+OnlyShowIn=Wayhoe;

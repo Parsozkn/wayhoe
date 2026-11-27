@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Quick Look
+Comment=Preview images and text files
+Exec=wayhoe-quicklook %F
+Icon=image-viewer
+Terminal=false
+NoDisplay=true
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/svg+xml;text/plain;text/markdown;application/json;application/toml;

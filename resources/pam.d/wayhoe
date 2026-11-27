@@ -1,0 +1,4 @@
+#%PAM-1.0
+# used by the Wayhoe lock screen
+auth include system-auth
+account include system-auth

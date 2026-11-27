@@ -1,0 +1,50 @@
+[package]
+name = "wayhoe"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A Wayland compositor with a macOS Tahoe-style shell"
+
+[dependencies]
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
+bitflags = "2.2.1"
+ab_glyph = "0.2"
+libc = "0.2"
+resvg = "0.45"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+xcursor = "0.3"
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+pam = "0.8"
+blocking = "1"
+ureq = { version = "3", features = ["json"] }
+serde_json = "1"
+wayland-server = "0.31"
+wayland-scanner = "0.31"
+wayland-backend = "0.3"
+smithay-client-toolkit = { version = "0.19", default-features = false, features = ["calloop", "xkbcommon"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dependencies.smithay]
+version = "0.7.0"
+default-features = false
+features = [
+    "xwayland", "backend_winit", "backend_drm", "backend_gbm", "backend_libinput", "backend_udev",
+    "backend_session_libseat", "backend_egl", "renderer_gl", "use_system_lib",
+    "wayland_frontend", "desktop",
+]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+debug = 1
+
+[dev-dependencies]
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }

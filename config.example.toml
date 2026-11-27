@@ -1,0 +1,57 @@
+# Copy to ~/.config/wayhoe/config.toml. Every key is optional.
+
+theme = "light"            # "light" or "dark" (also switchable in Control Center)
+wallpaper = ""             # path to an image; empty = built-in generated wallpaper
+corner_radius = 16.0
+
+# Dock: desktop file ids from /usr/share/applications (without .desktop)
+dock = ["org.kde.dolphin", "firefox", "brave-browser", "org.kde.konsole", "code-oss",
+        "org.telegram.desktop", "discord", "steam", "vlc", "systemsettings"]
+dock_icon_size = 52.0
+dock_magnification = 1.6
+
+keyboard_layout = "tr"
+keyboard_variant = ""
+keyboard_options = ""      # e.g. "caps:escape"
+
+icon_theme = "WhiteSur"
+cursor_theme = "WhiteSur-cursors"
+cursor_size = 24
+
+terminal = "konsole"       # Super+Return
+autostart = []             # commands run once at startup
+natural_scroll = true
+tap_to_click = true
+clock_24h = true
+idle_minutes = 10          # lock + blank after this many idle minutes; 0 = never
+
+# Displays (see `wayhoe msg outputs` for names and modes). Without an entry the
+# preferred resolution at its highest refresh rate is used.
+# [[outputs]]
+# name = "DP-1"
+# mode = "1920x1080@144"
+# x = 0
+# y = 0
+# enabled = true
+
+# Spotlight "Ask Claude" (Tahoe-style answers in the search box); ANTHROPIC_API_KEY also works
+# claude_api_key = "sk-ant-..."
+widgets = ["clock", "calendar"]   # also "system"
+
+# theme can also be "auto": dark from 19:00 to 07:00
+notification_sound = true
+shake_to_find = true        # shake the mouse to enlarge the pointer briefly
+reduce_transparency = false # opaque panels instead of Liquid Glass
+
+# any `wayhoe msg` command; "" disables a corner
+[hot_corners]
+top_left = "mission-control"
+top_right = ""
+bottom_left = ""
+bottom_right = "apps"
+
+# Weather widget: a place name sent to Open-Meteo (empty = no network use)
+weather_location = ""
+# Up Next widget: .ics files or links (Google/iCloud "secret address in iCal format"),
+# also reads ~/.local/share/wayhoe/calendar.ics
+calendars = []

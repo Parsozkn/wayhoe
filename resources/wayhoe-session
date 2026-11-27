@@ -1,0 +1,37 @@
+#!/bin/sh
+# Starts Wayhoe from a text console (TTY) or a display manager.
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Wayhoe
+export XDG_SESSION_DESKTOP=Wayhoe
+export MOZ_ENABLE_WAYLAND=1
+export QT_QPA_PLATFORM="wayland;xcb"
+export _JAVA_AWT_WM_NONREPARENTING=1
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+# Qt apps export their menus to the menu bar through the KDE platform theme
+if [ -z "$QT_QPA_PLATFORMTHEME" ] && ls /usr/lib*/qt6/plugins/platformthemes/KDEPlasmaPlatformTheme6.so >/dev/null 2>&1; then
+    export QT_QPA_PLATFORMTHEME=kde
+fi
+# NVIDIA: GBM backend for the proprietary driver
+if [ -e /sys/module/nvidia_drm ]; then
+    export GBM_BACKEND=nvidia-drm
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+fi
+WAYHOE="${WAYHOE:-$(command -v wayhoe || echo "$(dirname "$0")/../target/release/wayhoe")}"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/wayhoe"
+mkdir -p "$STATE"
+
+# Restart after a crash (not after Log Out), at most 3 times in 2 minutes.
+crashes=0
+window_start=$(date +%s)
+while :; do
+    "$WAYHOE" --tty "$@" 2>> "$STATE/wayhoe.log"
+    code=$?
+    [ "$code" -eq 0 ] && exit 0
+    now=$(date +%s)
+    if [ $((now - window_start)) -gt 120 ]; then crashes=0; window_start=$now; fi
+    crashes=$((crashes + 1))
+    echo "wayhoe exited with $code (crash $crashes)" >> "$STATE/wayhoe.log"
+    [ "$crashes" -ge 3 ] && { echo "Wayhoe keeps crashing, see $STATE/crash.log" >&2; exit "$code"; }
+    export WAYHOE_RESTARTED=1
+    sleep 1
+done

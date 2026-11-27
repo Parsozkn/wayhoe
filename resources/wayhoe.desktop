@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Wayhoe
+Comment=Wayland compositor with a macOS Tahoe-style desktop
+Exec=wayhoe-session
+Type=Application
+DesktopNames=Wayhoe
