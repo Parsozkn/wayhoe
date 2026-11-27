@@ -1,5 +1,7 @@
 # Wayhoe
 
+# This project is fully vibecoded.
+
 A Wayland compositor with a macOS Tahoe–style desktop, built on [Smithay](https://github.com/Smithay/smithay).
 
 - Liquid Glass panels (GLSL: blurred backdrop, tint, specular rim, edge refraction)
